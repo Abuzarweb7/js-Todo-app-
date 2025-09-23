@@ -1,0 +1,97 @@
+   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+        background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 50px;
+        animation: backgroundShift 10s ease infinite alternate;
+    }
+
+    @keyframes backgroundShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .todo-container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 450px;
+        transform: translateY(-50px);
+        opacity: 0;
+        animation: slideIn 0.5s forwards;
+    }
+
+    @keyframes slideIn {
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    h1 { text-align: center; margin-bottom: 20px; color: #333; }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        margin-bottom: 10px;
+        transition: transform 0.2s, border-color 0.3s;
+    }
+    input[type="text"]:focus { border-color: #4CAF50; outline: none; transform: scale(1.02); }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.2s, background-color 0.3s;
+    }
+    .todoBtn{
+          width: 35%;
+        padding: 15px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.2s, background-color 0.3s;
+    }
+    button:hover { background-color: #45a049; transform: scale(1.05); }
+
+    ol {
+        margin-top: 20px;
+        padding-left: 20px;
+    }
+
+    li {
+        padding: 12px;
+        margin-bottom: 12px;
+        background-color: #f1f1f1;
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: transform 0.3s, background 0.3s;
+        cursor: pointer;
+        animation: fadeIn 0.5s ease forwards;
+    }
+
+    li:hover { transform: scale(1.03); background-color: #e2f0d9; }
+
+
+    li::after:hover { color: #e60000; transform: scale(1.2); }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateX(-20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }

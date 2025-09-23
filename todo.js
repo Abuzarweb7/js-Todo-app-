@@ -6,8 +6,8 @@ function renderTodo(){
     list.innerHTML = "";
     for(let i = 0; i< allTodo.length;i++){
         list.innerHTML += `<li> ${allTodo[i]} 
-        <button onclick="deleteTodo()"> Delete</button> 
-         <button onclick="editTodo()"> Edit</button>`
+        <button class="todoBtn" onclick="deleteTodo()"> Delete</button> 
+         <button class="todoBtn" onclick="editTodo()"> Edit</button>`
         
     }
 }
@@ -25,3 +25,5 @@ function editTodo(index){
 allTodo.splice(index, 1 , edit)
 renderTodo();
 }
+
+
